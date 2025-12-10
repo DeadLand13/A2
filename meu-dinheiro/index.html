@@ -1,0 +1,253 @@
+<!doctype html>
+<html>
+<head>
+	<title>Meu Dinheiro</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.6.0/css/fontawesome.min.css" integrity="sha384-NvKbDTEnL+A8F/AA5Tc5kmMLSJHUO868P+lDtTpJIeQdGYaUIuLr4lVGOEA1OcMy" crossorigin="anonymous">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+	<div class="site-wrapper">
+
+      <div class="site-wrapper-inner">
+
+        <div class="cover-container">
+
+          <div class="masthead clearfix">
+            <div class="inner">
+              <nav class="navbar navbar-inverse navbar-fixed-top">
+                <h3 class="masthead-brand">Meu Dinheiro</h3>
+                <ul class="nav masthead-nav">
+                  <li><a href="#" data-bs-toggle="modal" data-bs-target="#formularioModal">Novo lançamento</a></li>
+                  <li><a href="#" data-bs-toggle="modal" data-bs-target="#formularioModalTitulo">Novo título</a></li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+
+          <div class="inner cover">
+
+            <h1 class="cover-heading">MEUS LANÇAMENTOS</h1>
+            <p class="lead">
+              <button class="btn btn-info btn-lg" type="button">
+                <span class="badge">R$ 6.500,00</span>
+              </button>
+
+              <button class="btn btn-danger btn-lg" type="button">
+                <span class="badge">R$ 6.100,00</span>
+              </button>
+
+              <button class="btn btn-secondary btn-lg" type="button">
+                <span class="badge">R$ 3.742,00</span>
+              </button>
+            </p>
+
+            <table class="table">
+                <thead>
+                  <tr>
+                    <th width="100">Data</th>
+                    <th>Descrição</th>
+                    <th width="100">Valor R$</th>
+                    <th width="30">#</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="table-info">
+                    <th>05/11/25</th>
+                    <td>Salário de Outubro/2025</td>
+                    <td>
+                      <span class="label label-info">6.500,00</span>
+                    </td>
+                    <td>
+                      <button type="button" class="btn btn-danger btn-sm" title="Excluir lançamento">
+                        Excluir
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class="table-danger">
+                    <th>10/11/25</th>
+                    <td>Aluguel Novembro/2025</td>
+                    <td>
+                      <span class="label label-info">2.500,00</span>
+                    </td>
+                    <td>
+                      <button type="button" class="btn btn-danger btn-sm" title="Excluir lançamento">
+                        Excluir
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class="table-danger">
+                    <th>08/11/25</th>
+                    <td>Combustível Posto Alfa</td>
+                    <td>
+                      <span class="label label-info">258,00</span>
+                    </td>
+                    <td>
+                      <button type="button" class="btn btn-danger btn-sm" title="Excluir lançamento">
+                        Excluir
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>            
+
+            <h1 class="cover-heading">MEUS TÍTULOS</h1>
+            <table class="table" id="tabelaTitulos">
+                <thead>
+                  <tr>
+                    <th>Categoria</th>
+                    <th>Descrição</th>
+                    <th width="100">Vencimento</th>
+                    <th width="100">Valor R$</th>
+                    <th width="30">#</th>
+                  </tr>
+                </thead>
+                <tbody>
+                </tbody>
+              </table>            
+
+          </div>
+
+          <div class="mastfoot">
+            <div class="inner">
+              <p>Meu Dinheiro</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>	
+
+
+    <!-- MODA DE LANÇAMENTO -->
+    <div class="modal fade" id="formularioModal" tabindex="-1" aria-labelledby="formularioModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+          <div class="modal-content">
+              <div class="modal-header">
+                  <h5 class="modal-title" id="formularioModalLabel">Novo lançamento</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                  <form id="transacaoForm">
+                      
+                      <div class="mb-3">
+                          <label for="tipoTransacao" class="form-label">Tipo</label>
+                          <select class="form-select" id="lancamento-tipo" name="tipo" required>
+                              <option selected disabled value="">Selecione...</option>
+                              <option value="receita">Receita</option>
+                              <option value="despesa">Despesa</option>
+                          </select>
+                      </div>
+
+                      <div class="mb-3">
+                          <label for="descricao" class="form-label">Descrição</label>
+                          <input type="text" class="form-control" id="lancamento-descricao" name="descricao" required>
+                      </div>
+
+                      <div class="mb-3">
+                          <label for="data" class="form-label">Data</label>
+                          <input type="date" class="form-control" id="lancamento-data" name="data" required>
+                      </div>
+
+                      <div class="mb-3">
+                          <label for="valor" class="form-label">Valor (R$)</label>
+                          <input type="number" class="form-control" id="lancamento-valor" name="valor" step="0.01" min="0" required>
+                      </div>
+
+                      </form>
+              </div>
+              <div class="modal-footer">
+                  <button type="button" class="btn btn-info">Salvar</button>
+              </div>
+          </div>
+      </div>
+  </div>
+
+   <!-- MODA DE TÍTULO -->
+    <div class="modal fade" id="formularioModalTitulo" tabindex="-1" aria-labelledby="formularioModalTituloLabel" aria-hidden="true">
+      <div class="modal-dialog">
+          <div class="modal-content">
+              <div class="modal-header">
+                  <h5 class="modal-title" id="formularioModalTituloLabel">Novo título</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                  <form id="formularioTitulo">
+                      <div class="mb-3">
+                          <label for="categoria" class="form-label">Categoria</label>
+                          <input type="text" class="form-control" id="titulo-categoria" name="categoria" required>
+                      </div>
+
+                      <div class="mb-3">
+                          <label for="descricao" class="form-label">Descrição</label>
+                          <input type="text" class="form-control" id="titulo-descricao" name="descricao" required>
+                      </div>
+
+                      <div class="mb-3">
+                          <label for="vencimento" class="form-label">Vencimento</label>
+                          <input type="date" class="form-control" id="titulo-vencimento" name="vencimento" required>
+                      </div>
+
+                      <div class="mb-3">
+                          <label for="valor" class="form-label">Valor (R$)</label>
+                          <input type="number" class="form-control" id="titulo-valor" name="valor" step="0.01" min="0" required>
+                      </div>
+                  </form>
+              </div>
+              <div class="modal-footer">
+                  <button type="button" class="btn btn-info">Salvar</button>
+              </div>
+          </div>
+      </div>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  
+  <script>
+    // Carregar títulos quando a página abrir
+    fetch('back-php/listar_titulo.php')
+      .then(response => response.json())
+      .then(data => {
+        const tbody = document.querySelector('#tabelaTitulos tbody');
+        data.forEach(titulo => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${titulo.categoria}</td>
+            <td>${titulo.descricao}</td>
+            <td>${new Date(titulo.vencimento).toLocaleDateString('pt-BR')}</td>
+            <td><span class="label label-info">${parseFloat(titulo.valor).toFixed(2)}</span></td>
+            <td><button class="btn btn-danger btn-sm" onclick="fetch('back-php/excluir_titulo.php?idtitulo=${titulo.idtitulo}').then(() => location.reload())">Excluir</button></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      });
+
+    // Preencher data de hoje
+    document.getElementById('formularioModalTitulo').addEventListener('show.bs.modal', function() {
+      document.getElementById('titulo-vencimento').value = new Date().toISOString().split('T')[0];
+    });
+
+    // Salvar título
+    document.querySelector('#formularioModalTitulo .modal-footer .btn-info').addEventListener('click', function() {
+      const categoria = document.getElementById('titulo-categoria').value;
+      const descricao = document.getElementById('titulo-descricao').value;
+      const vencimento = document.getElementById('titulo-vencimento').value;
+      const valor = document.getElementById('titulo-valor').value;
+      
+      fetch(`back-php/inserir_titulo.php?categoria=${encodeURIComponent(categoria)}&descricao=${encodeURIComponent(descricao)}&vencimento=${encodeURIComponent(vencimento)}&valor=${encodeURIComponent(valor)}`)
+        .then(() => {
+          alert('Título salvo!');
+          document.getElementById('formularioTitulo').reset();
+          bootstrap.Modal.getInstance(document.getElementById('formularioModalTitulo')).hide();
+          location.reload();
+        });
+    });
+  </script>
+</body>
+</html>
